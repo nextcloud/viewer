@@ -74,4 +74,40 @@ test.describe('See shared single file with link share', () => {
 		await expectActiveSource(page, 'img', '/apps/files_sharing/publicpreview/')
 		await expect(page.getByText('There is no plugin available to display this file type')).toHaveCount(0)
 	})
+
+	test('Registers handlers queued before and after the viewer initialized', async ({ page }) => {
+		// Apps queue their handlers from init scripts, which can also run after the viewer one,
+		// e.g. on public shares where they are only added once the share page is rendered
+		const queueHandler = (id: string) => `
+			window._oca_viewer_handlers ??= new Map()
+			window._oca_viewer_handlers.set('${id}', { id: '${id}', mimes: ['application/x-${id}'], component: {} })
+		`
+		await page.route('**/playwright-early-handler.js', async (route) => {
+			await route.fulfill({ contentType: 'text/javascript', body: queueHandler('early') })
+		})
+		await page.route('**/playwright-late-handler.js', async (route) => {
+			await route.fulfill({
+				contentType: 'text/javascript',
+				body: queueHandler('late') + `
+					document.documentElement.dataset.registeredHandlers = ['early', 'late']
+						.filter((id) => window.OCA.Viewer.mimetypes.includes('application/x-' + id))
+						.join(' ')
+				`,
+			})
+		})
+		await page.route(`**/s/${imageToken}`, async (route) => {
+			const response = await route.fetch()
+			const body = await response.text()
+			const nonce = body.match(/nonce="([^"]+)"/)?.[1] ?? ''
+			const script = (name: string) => `<script defer nonce="${nonce}" src="/playwright-${name}-handler.js"></script>`
+			await route.fulfill({
+				response,
+				body: body.replace(/<script[^>]+viewer-init\.mjs[^>]*><\/script>/, (viewerInit) => script('early') + viewerInit + script('late')),
+			})
+		})
+
+		await visitPublicShare(page, imageToken)
+
+		await expect(page.locator('html')).toHaveAttribute('data-registered-handlers', 'early late')
+	})
 })
