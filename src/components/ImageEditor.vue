@@ -357,7 +357,7 @@ export default {
 	z-index: 10100;
 	top: calc(var(--header-height) * -1);
 	bottom: calc(var(--header-height) * -1);
-	left: 0;
+	inset-inline-start: 0;
 	width: 100%;
 	height: 100dvh;
 }
@@ -447,9 +447,9 @@ export default {
 	padding-inline-start: 8px !important;
 	// Center the menu entry icon and fix width
 	> div {
-		margin-inline-end: 0;
+		margin-inline: 0;
 		padding: 14px;
-		// Minus the parent padding-left
+		// Minus the parent padding-inline-start
 		padding: calc(14px - 8px);
 		cursor: pointer;
 	}
@@ -661,10 +661,11 @@ export default {
 	position: absolute;
 	z-index: 2;
 	top: 50%;
-	left: 50%;
+	inset-inline-start: 50%;
 	width: 28px;
 	height: 28px;
-	margin: -16px 0 0 -16px;
+	margin-block-start: -16px;
+	margin-inline-start: -16px;
 	content: '';
 	-webkit-transform-origin: center;
 	-ms-transform-origin: center;
