@@ -9,7 +9,10 @@ import {
 	expectActiveSource,
 	expectViewerLoaded,
 	getCloseButton,
+	getMenuItem,
 	getMenuToggle,
+	getViewerName,
+	openHeaderMenu,
 } from '../../support/viewerUtils.ts'
 import { createLinkShare, uploadFile } from '../../support/webdav.ts'
 
@@ -37,6 +40,18 @@ test.describe('See shared single file with link share', () => {
 		await expectActiveSource(page, 'img', '/apps/files_sharing/publicpreview/')
 		await expect(getMenuToggle(page)).toBeVisible()
 		await expect(getCloseButton(page)).toBeVisible()
+	})
+
+	test('Shows the shared file name in the viewer header', async ({ page }) => {
+		await visitPublicShare(page, imageToken)
+		await expectViewerLoaded(page)
+
+		await expect(getViewerName(page)).toHaveText('image1.jpg')
+		// The header actions belong on the right, next to the name
+		const toggle = await getMenuToggle(page).boundingBox()
+		expect(toggle!.x).toBeGreaterThan(page.viewportSize()!.width / 2)
+		await openHeaderMenu(page)
+		await expect(getMenuItem(page, 'Download')).toBeVisible()
 	})
 
 	test('Opens the shared video in the viewer', async ({ page }) => {
