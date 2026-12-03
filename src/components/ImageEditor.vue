@@ -357,7 +357,7 @@ export default {
 	z-index: 10100;
 	top: calc(var(--header-height) * -1);
 	bottom: calc(var(--header-height) * -1);
-	left: 0;
+	inset-inline-start: 0;
 	width: 100%;
 	height: 100dvh;
 }
@@ -444,12 +444,12 @@ export default {
 // Menu items
 .SfxMenuItem-root {
 	height: var(--default-clickable-area);
-	padding-left: 8px !important;
+	padding-inline-start: 8px !important;
 	// Center the menu entry icon and fix width
 	> div {
-		margin-right: 0;
+		margin-inline: 0;
 		padding: 14px;
-		// Minus the parent padding-left
+		// Minus the parent padding-inline-start
 		padding: calc(14px - 8px);
 		cursor: pointer;
 	}
@@ -499,7 +499,7 @@ export default {
 // Header buttons
 .FIE_topbar-center-options > button,
 .FIE_topbar-center-options > label {
-	margin-left: 6px !important;
+	margin-inline-start: 6px !important;
 }
 
 .FIE_tabs_toggle_btn{
@@ -567,7 +567,7 @@ export default {
 	// override default button width
 	min-width: 0 !important;
 	padding: 5px !important;
-	padding-left: 10px !important;
+	padding-inline-start: 10px !important;
 	border: none !important;
 	background-color: transparent !important;
 }
@@ -629,7 +629,7 @@ export default {
 
 // Resize lock
 .FIE_resize-ratio-locker {
-	margin-right: 8px !important;
+	margin-inline-end: 8px !important;
 	// Icon is very thin
 	svg {
 		width: 20px;
@@ -661,10 +661,11 @@ export default {
 	position: absolute;
 	z-index: 2;
 	top: 50%;
-	left: 50%;
+	inset-inline-start: 50%;
 	width: 28px;
 	height: 28px;
-	margin: -16px 0 0 -16px;
+	margin-block-start: -16px;
+	margin-inline-start: -16px;
 	content: '';
 	-webkit-transform-origin: center;
 	-ms-transform-origin: center;
