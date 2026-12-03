@@ -169,7 +169,7 @@ export default {
 
 				// if the video height is capped by the parent height
 				// AND the video is bigger than the parent
-				if (heightRatio < widthRatio && heightRatio < 1) {
+				if (heightRatio <= widthRatio && heightRatio < 1) {
 					this.height = parentHeight
 					this.width = Math.round(this.naturalWidth / this.naturalHeight * parentHeight)
 
