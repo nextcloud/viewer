@@ -198,6 +198,7 @@ import File from '../models/file.js'
 import getFileInfo from '../services/FileInfo.ts'
 import getFileList from '../services/FileList.ts'
 import getSortingConfig from '../services/FileSortingConfig.ts'
+import { getViewerWidthBesideSidebar } from '../utils/sidebarUtils.ts'
 import logger from '../services/logger.js'
 import Mime from '../mixins/Mime.js'
 
@@ -586,7 +587,7 @@ export default defineComponent({
 			const sidebar = document.querySelector('aside.app-sidebar')
 			if (sidebar && sidebar.style.display !== 'none') {
 				this.isSidebarShown = true
-				this.sidebarPosition = sidebar.getBoundingClientRect().left
+				this.sidebarPosition = getViewerWidthBesideSidebar(sidebar)
 				this.trapElements = [sidebar]
 			} else {
 				this.isSidebarShown = false
@@ -1160,7 +1161,7 @@ export default defineComponent({
 			this.isSidebarShown = true
 			const sidebar = document.querySelector('aside.app-sidebar')
 			if (sidebar) {
-				this.sidebarPosition = sidebar.getBoundingClientRect().left
+				this.sidebarPosition = getViewerWidthBesideSidebar(sidebar)
 				this.trapElements = [sidebar]
 			}
 		},
@@ -1190,7 +1191,7 @@ export default defineComponent({
 		onResize() {
 			const sidebar = document.querySelector('aside.app-sidebar')
 			if (sidebar) {
-				this.sidebarPosition = sidebar.getBoundingClientRect().left
+				this.sidebarPosition = getViewerWidthBesideSidebar(sidebar)
 			}
 		},
 
@@ -1348,7 +1349,7 @@ export default defineComponent({
 
 		.viewer__file--active {
 			width: 50%;
-			left: 0;
+			inset-inline-start: 0;
 			position: relative;
 		}
 	}
@@ -1381,7 +1382,7 @@ export default defineComponent({
 		&--hidden {
 			position: absolute;
 			z-index: -1;
-			left: -10000px;
+			inset-inline-start: -10000px;
 		}
 	}
 
