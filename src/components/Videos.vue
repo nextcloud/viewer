@@ -6,7 +6,8 @@
 <template>
 	<!-- Plyr currently replaces the parent. Wrapping to prevent this
 	https://github.com/redxtech/vue-plyr/issues/259 -->
-	<div v-if="url">
+	<!-- Hidden while loading, so the player does not overlap the loading spinner -->
+	<div v-if="url" v-show="isLoaded">
 		<VuePlyr ref="plyr"
 			:options="options"
 			:style="{
@@ -24,6 +25,7 @@
 				@pause="onPause"
 				@ended="donePlaying"
 				@canplay="doneLoading"
+				@suspend="doneLoading"
 				@loadedmetadata="onLoadedMetadata">
 
 				<!-- Omitting `type` on purpose because most of the
