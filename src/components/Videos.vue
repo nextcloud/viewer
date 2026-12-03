@@ -24,7 +24,8 @@
 				@pause="onPause"
 				@ended="donePlaying"
 				@canplay="doneLoading"
-				@loadedmetadata="onLoadedMetadata">
+				@loadedmetadata="onLoadedMetadata"
+				@ready="focusPlayer">
 
 				<!-- Omitting `type` on purpose because most of the
 					browsers auto detect the appropriate codec.
@@ -115,6 +116,7 @@ export default {
 			// the item was hidden before and is now the current view
 			if (val === true && old === false) {
 				this.player.play()
+				this.focusPlayer()
 
 			// the item was playing before and is now hidden
 			} else if (val === false && old === true) {
@@ -164,6 +166,18 @@ export default {
 		localizeSpeed() {
 			// Defer so we run after Plyr's own label/badge update for this event.
 			this.$nextTick(() => localizeSpeedLabels(this.$el))
+		},
+
+		// Plyr only handles its keyboard shortcuts while the focus is inside the player.
+		// Also called on Plyr's `ready` event, which it dispatches on the media element.
+		// A video embedded in a page (not in the viewer dialog) must not take the focus.
+		focusPlayer() {
+			const container = this.$refs.plyr?.player?.elements?.container
+			if (!this.active || !container || !this.$el.closest('[role="dialog"]')) {
+				return
+			}
+			container.tabIndex = -1
+			container.focus({ preventScroll: true })
 		},
 
 		hideHeaderAndFooter() {
