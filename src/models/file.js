@@ -11,6 +11,8 @@ import { getDavPath } from '../utils/fileUtils.ts'
  */
 export default function(fileInfo, mime, component) {
 	const data = {
+		// The DAV root of a single-file public share is the file itself, so its path has no basename
+		basename: fileInfo.basename || fileInfo.displayname,
 		mime,
 		modal: component,
 		failed: false,
