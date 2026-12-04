@@ -6,6 +6,7 @@
 import { loadState } from '@nextcloud/initial-state'
 import logger from '../services/logger.js'
 import Images from '../components/Images.vue'
+import { browserSupportedMimes } from './browserSupportedMimes.js'
 
 const enabledPreviewProviders = loadState(appName, 'enabled_preview_providers', [])
 
@@ -19,22 +20,6 @@ const previewSupportedMimes = [
 	'image/tiff',
 	'image/x-xbitmap',
 	'image/emf',
-]
-
-/**
- * Those mimes are always supported by the browser
- * Since we fallback to the source image if there is no
- * preview, we can always include them.
- */
-const browserSupportedMimes = [
-	'image/apng',
-	'image/bmp',
-	'image/gif',
-	'image/jpeg',
-	'image/png',
-	'image/svg+xml',
-	'image/webp',
-	'image/x-icon',
 ]
 
 // Filter out supported mimes that are _not_

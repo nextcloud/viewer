@@ -86,11 +86,23 @@ import { translate } from '@nextcloud/l10n'
 import { NcLoadingIcon } from '@nextcloud/vue'
 
 import ImageEditor from './ImageEditor.vue'
+import logger from '../services/logger.js'
+import { browserSupportedMimes } from '../models/browserSupportedMimes.js'
+import { canDownload } from '../utils/canDownload'
 import { findLivePhotoPeerFromFileId } from '../utils/livePhotoUtils'
 import { getDavPath } from '../utils/fileUtils'
 import { preloadMedia } from '../services/mediaPreloader'
 
 Vue.use(AsyncComputed)
+
+/** The least the image can be zoomed into, whatever its resolution */
+const MIN_MAX_ZOOM = 5
+
+/** How many CSS pixels one pixel of the image may grow to when zooming */
+const MAX_PIXEL_ZOOM = 4
+
+/** How far a preview may be stretched on screen before the original replaces it */
+const MAX_PREVIEW_UPSCALE = 1.25
 
 export default {
 	name: 'Images',
@@ -119,6 +131,7 @@ export default {
 			pinchDistance: 0,
 			pinchStartZoomRatio: 1,
 			pointerCache: [],
+			showOriginal: false,
 		}
 	},
 
@@ -131,6 +144,15 @@ export default {
 		},
 		zoomWidth() {
 			return Math.round(this.width * this.zoomRatio)
+		},
+		/**
+		 * Zoom as far as the resolution of the shown image allows
+		 */
+		maxZoom() {
+			if (!this.width) {
+				return MIN_MAX_ZOOM
+			}
+			return Math.max(MIN_MAX_ZOOM, MAX_PIXEL_ZOOM * this.naturalWidth / this.width)
 		},
 		alt() {
 			return this.basename
@@ -193,8 +215,8 @@ export default {
 				}
 			}
 
-			// If loading the preview failed once, let's load the original file
-			if (this.fallback) {
+			// If loading the preview failed once, or it is zoomed in beyond its resolution, load the original file
+			if (this.fallback || this.showOriginal) {
 				return this.src
 			}
 
@@ -202,6 +224,9 @@ export default {
 		},
 	},
 	watch: {
+		zoomRatio() {
+			this.loadOriginalIfNeeded()
+		},
 		active(val, old) {
 			// the item was hidden before and is now the current view
 			if (val === true && old === false) {
@@ -227,8 +252,46 @@ export default {
 				this.naturalWidth = this.$refs.video.videoWidth
 			}
 
-			this.updateHeightWidth()
+			// The original replaces the preview at the size and zoom it is shown at
+			if (!this.showOriginal) {
+				this.updateHeightWidth()
+			}
 			this.doneLoading()
+		},
+
+		/**
+		 * Replace the shown preview by the original file once it is zoomed in
+		 * beyond the preview's resolution: the server renders previews no larger
+		 * than its `preview_max_x`/`preview_max_y`, and than the screen size
+		 * the preview was asked for.
+		 */
+		async loadOriginalIfNeeded() {
+			if (this.originalRequested
+				|| this.zoomRatio <= 1
+				|| !this.$refs.image
+				|| this.data !== this.previewPath
+				|| this.previewPath === this.src
+				|| !browserSupportedMimes.includes(this.mime)
+				|| !canDownload(this.$attrs)) {
+				return
+			}
+
+			const shownWidth = this.width * this.zoomRatio * window.devicePixelRatio
+			if (shownWidth <= this.naturalWidth * MAX_PREVIEW_UPSCALE) {
+				return
+			}
+
+			this.originalRequested = true
+			// Keep the preview on screen until the original is ready to replace it
+			const original = new Image()
+			original.src = this.src
+			try {
+				await original.decode()
+			} catch (error) {
+				logger.debug(`Could not load the original of ${this.filename}`, { error })
+				return
+			}
+			this.showOriginal = true
 		},
 
 		/**
@@ -300,7 +363,7 @@ export default {
 
 			const isZoomIn = event.deltaY < 0
 			const newZoomRatio = isZoomIn
-				? Math.min(this.zoomRatio * 1.1, 5) // prevent too big zoom
+				? Math.min(this.zoomRatio * 1.1, this.maxZoom) // prevent too big zoom
 				: Math.max(this.zoomRatio / 1.1, 1) // prevent too small zoom
 
 			// do not continue, img is back to its original state
@@ -398,8 +461,8 @@ export default {
 				// Calculate current distance between touches
 				const newDistance = this.distanceBetweenTouches()
 
-				// Calculate new zoom ratio - keep it between 1 and 5
-				const newZoomRatio = Math.min(Math.max(this.pinchStartZoomRatio * (newDistance / this.pinchDistance), 1), 5)
+				// Calculate new zoom ratio - keep it between 1 and the max zoom
+				const newZoomRatio = Math.min(Math.max(this.pinchStartZoomRatio * (newDistance / this.pinchDistance), 1), this.maxZoom)
 
 				// Calculate "stable" point - in the middle between touches
 				const t0 = this.pointerCache[0]
