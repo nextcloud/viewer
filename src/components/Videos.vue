@@ -247,6 +247,11 @@ video {
 	.plyr {
 		@import '../mixins/Plyr.scss';
 
+		// Undo the server's `cursor: default` reset so the cursor Plyr hides in full screen also hides over the video
+		div {
+			cursor: inherit;
+		}
+
 		// Override server font style
 		button {
 			color: white;
@@ -270,5 +275,10 @@ main.viewer__hidden-fullscreen {
 
 footer.viewer__hidden-fullscreen {
 	display: none !important;
+}
+
+// Hide the cursor like Plyr does in its own full screen mode when the whole viewer is in full screen
+:root:fullscreen .plyr--hide-controls {
+	cursor: none;
 }
 </style>
