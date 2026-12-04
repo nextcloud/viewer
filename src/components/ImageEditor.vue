@@ -17,6 +17,7 @@ import { basename, dirname, extname, join } from 'path'
 import translations from '../models/editorTranslations.js'
 import { rawStat } from '../services/FileInfo.ts'
 import logger from '../services/logger.js'
+import { copyJpegMetadata } from '../utils/jpegMetadata.ts'
 
 let TABS, TOOLS
 
@@ -285,7 +286,10 @@ export default {
 			quality = Math.max(Math.min(quality, 1), 0) || 1
 
 			try {
-				const blob = await new Promise(resolve => imageCanvas.toBlob(resolve, mimeType, quality))
+				let blob = await new Promise(resolve => imageCanvas.toBlob(resolve, mimeType, quality))
+				if (blob?.type === 'image/jpeg' && this.mime === 'image/jpeg') {
+					blob = await this.withOriginalMetadata(blob, imageCanvas)
+				}
 				const response = await axios.put(putUrl, new File([blob], fullName))
 				logger.info('Edited image saved!', { response })
 				showSuccess(t('viewer', 'Image saved'))
@@ -317,6 +321,23 @@ export default {
 			} catch (error) {
 				logger.error('Error saving image', { error })
 				showError(t('viewer', 'Error saving image'))
+			}
+		},
+
+		/**
+		 * Copy the metadata of the original image into the edited one
+		 *
+		 * @param {Blob} blob the edited JPEG
+		 * @param {HTMLCanvasElement} imageCanvas the canvas it was encoded from
+		 * @return {Promise<Blob>}
+		 */
+		async withOriginalMetadata(blob, imageCanvas) {
+			try {
+				const { data } = await axios.get(this.src, { responseType: 'arraybuffer' })
+				return await copyJpegMetadata(data, blob, imageCanvas.width, imageCanvas.height)
+			} catch (error) {
+				logger.warn('Could not keep the metadata of the original image', { error })
+				return blob
 			}
 		},
 
