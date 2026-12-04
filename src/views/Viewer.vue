@@ -1422,6 +1422,8 @@ export default defineComponent({
 	&__file-wrapper {
 		display: flex;
 		align-items: center;
+		// do not let content taller than the viewer overflow above its top edge
+		align-items: safe center;
 		justify-content: center;
 		width: 100%;
 		height: 100%;
