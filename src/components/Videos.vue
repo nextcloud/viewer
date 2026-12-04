@@ -221,8 +221,6 @@ export default {
 
 <style scoped lang="scss">
 video {
-	/* over arrows in tiny screens */
-	z-index: 20050;
 	align-self: center;
 	max-width: 100%;
 	max-height: 100% !important;
@@ -245,6 +243,9 @@ video {
 	}
 
 	.plyr {
+		// Keep the player and its controls over the modal navigation arrows on tiny screens
+		z-index: 20050;
+
 		@import '../mixins/Plyr.scss';
 
 		// Override server font style
