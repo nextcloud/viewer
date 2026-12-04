@@ -6,6 +6,7 @@
 import type { User } from '@nextcloud/e2e-test-server'
 import type { Page } from '@playwright/test'
 
+import { readJpegInfo } from '../../support/exif.ts'
 import { expect, setupFilesPage, test } from '../../support/fixtures.ts'
 import { getRowForFile, openFile } from '../../support/filesUtils.ts'
 import { getCloseButton, getEditButton, getViewer, getViewerName } from '../../support/viewerUtils.ts'
@@ -89,4 +90,44 @@ test.describe.serial('Open the new saved as image', () => {
 			await getCloseButton(page).click()
 		})
 	}
+})
+
+test.describe('Keep the metadata of an edited JPEG', () => {
+	test('Save a JPEG with Exif data as a new file', async ({ browser }) => {
+		// 400x200 pixels with Orientation 6 (rotate 90° clockwise to display)
+		const { page, user } = await setupFilesPage(browser, [
+			{ fixture: 'image-exif.jpg', mimeType: 'image/jpeg' },
+		])
+
+		await openFile(page, 'image-exif.jpg')
+		await getEditButton(page).click()
+		await page.locator('.FIE_topbar-save-button').click()
+
+		const nameInput = page.locator('input[type="text"].SfxInput-Base')
+		await nameInput.clear()
+		await nameInput.fill('image-exif-edited')
+
+		const upload = page.waitForResponse((response) => response.request().method() === 'PUT'
+			&& new URL(response.url()).pathname.endsWith('/image-exif-edited.jpg'))
+		await page.locator('.SfxModal-Container button[color="primary"].SfxButton-root')
+			.filter({ hasText: 'Save' })
+			.click()
+		expect((await upload).ok()).toBe(true)
+
+		const { width, height, tags, thumbnailIfd } = readJpegInfo(await getFileContents(user, '/image-exif-edited.jpg'))
+		// Make, Model and DateTimeOriginal
+		expect(tags.get(0x010F)).toBe('Nextcloud')
+		expect(tags.get(0x0110)).toBe('Viewer Test Camera')
+		expect(tags.get(0x9003)).toBe('2024:01:02 03:04:05')
+		// The saved pixels are upright, so the orientation must not rotate them again
+		expect(height).toBeGreaterThan(width)
+		expect(tags.get(0x0112)).toBe(1)
+		// PixelXDimension and PixelYDimension
+		expect(tags.get(0xA002)).toBe(width)
+		expect(tags.get(0xA003)).toBe(height)
+		// The thumbnail showed the unedited image
+		expect(thumbnailIfd).toBe(0)
+
+		await page.close()
+	})
 })

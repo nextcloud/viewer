@@ -108,6 +108,12 @@ SPDX-FileCopyrightText = "2024 Master Unknown <https://unsplash.com/@exp00>"
 SPDX-License-Identifier = "LicenseRef-Unsplash"
 
 [[annotations]]
+path = ["playwright/fixtures/image-exif.jpg"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Nextcloud GmbH and Nextcloud contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+[[annotations]]
 path = ["playwright/fixtures/image.heic"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2024 HEIC Digital <https://heic.digital/download-sample/soundboard.heic>"
