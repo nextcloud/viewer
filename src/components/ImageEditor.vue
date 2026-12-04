@@ -289,6 +289,9 @@ export default {
 				const response = await axios.put(putUrl, new File([blob], fullName))
 				logger.info('Edited image saved!', { response })
 				showSuccess(t('viewer', 'Image saved'))
+				// Filerobot asks to discard changes on close while `isResetted` is false,
+				// and its own saved state does not restore that flag
+				this.imageEditor.updateState({ isResetted: true })
 				if (putUrl !== this.src) {
 					const fileId = parseInt(response?.headers?.['oc-fileid']?.split('oc')[0]) || null
 					emit('editor:file:created', putUrl)

@@ -6,10 +6,11 @@
 import type { User } from '@nextcloud/e2e-test-server'
 import type { Page } from '@playwright/test'
 
+import { readFileSync } from 'node:fs'
 import { expect, setupFilesPage, test } from '../../support/fixtures.ts'
 import { getRowForFile, openFile } from '../../support/filesUtils.ts'
 import { getCloseButton, getEditButton, getViewer, getViewerName } from '../../support/viewerUtils.ts'
-import { getFileContents } from '../../support/webdav.ts'
+import { fixturePath, getFileContents } from '../../support/webdav.ts'
 
 test.describe.serial('Open the new saved as image', () => {
 	let page: Page
@@ -89,4 +90,45 @@ test.describe.serial('Open the new saved as image', () => {
 			await getCloseButton(page).click()
 		})
 	}
+})
+
+test.describe('Close the image editor after saving changes', () => {
+	test('Does not ask to discard the saved changes', async ({ browser }) => {
+		const { page, user } = await setupFilesPage(browser, [
+			{ fixture: 'image1.jpg', mimeType: 'image/jpeg' },
+		])
+
+		// Routing disables the HTTP cache: a cached image makes the browser send
+		// conditional headers on the overwrite check's HEAD, which fails with 412.
+		await page.route('**/*', (route) => route.continue())
+
+		await openFile(page, 'image1.jpg')
+		await getEditButton(page).click()
+
+		// Filerobot image editor (third-party) selectors.
+		await page.locator('.FIE_flip-x-tool-button').click()
+		await page.locator('.FIE_topbar-save-button').click()
+		await page.locator('.SfxModal-Container button[color="primary"].SfxButton-root')
+			.filter({ hasText: 'Save' })
+			.click()
+
+		const upload = page.waitForResponse((response) => response.request().method() === 'PUT'
+			&& decodeURIComponent(new URL(response.url()).pathname).endsWith('/image1.jpg'))
+		await page.getByRole('dialog', { name: 'Confirm overwrite' })
+			.getByRole('button', { name: 'Overwrite' })
+			.click()
+		expect((await upload).ok()).toBe(true)
+		await expect(page.getByText('Image saved')).toBeVisible()
+
+		await page.locator('.FIE_topbar-close-button').click()
+		await expect(page.locator('.FIE_root')).toHaveCount(0)
+		await expect(page.getByText('Discard changes')).toHaveCount(0)
+		await expect(getViewer(page)).toBeVisible()
+
+		const saved = await getFileContents(user, '/image1.jpg')
+		expect(saved.equals(readFileSync(fixturePath('image1.jpg')))).toBe(false)
+
+		await getCloseButton(page).click()
+		await page.close()
+	})
 })
