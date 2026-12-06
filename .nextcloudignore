@@ -21,6 +21,7 @@
 /psalm.xml
 /README.md
 /renovate.json
+/REUSE.toml
 /src
 /stylelint.config.js
 /tests
