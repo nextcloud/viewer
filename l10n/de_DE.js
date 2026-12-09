@@ -34,7 +34,7 @@ OC.L10N.register(
     "Loading …" : "Lade …",
     "Reset" : "Zurücksetzen",
     "All changes will be lost." : "Alle Änderungen gehen verloren.",
-    "Are you sure you want to continue?" : "Sind Sie sicher, dass Sie fortfahren möchten?",
+    "Are you sure you want to continue?" : "Wirklich fortfahren?",
     "Apply" : "Anwenden",
     "Warning" : "Achtung",
     "Confirm" : "Bestätigen",
