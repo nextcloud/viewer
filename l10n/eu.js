@@ -133,6 +133,7 @@ OC.L10N.register(
     "Restart" : "Berrabiarazi",
     "Play" : "Jokatu",
     "Pause" : "Gelditu",
+    "{currentTime} of {duration}" : "{currentTime} / {duration}",
     "Current time" : "Uneko ordua",
     "Duration" : "Iraupena",
     "Volume" : "Bolumena",

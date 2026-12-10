@@ -101,6 +101,7 @@ OC.L10N.register(
     "Fit size" : "ຂະໜາດພໍດີ",
     "Play" : "Play",
     "Pause" : "ຢຸດຊົ່ວຄາວ",
+    "{currentTime} of {duration}" : "{currentTime} ຈາກ {duration}",
     "Current time" : "ເວລາປັດຈຸບັນ",
     "Duration" : "ໄລຍະເວລາ",
     "Volume" : "ລະດັບສຽງ",

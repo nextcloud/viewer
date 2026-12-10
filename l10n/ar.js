@@ -128,6 +128,7 @@ OC.L10N.register(
     "Restart" : "إعادة التشغيل",
     "Play" : "تشغيل",
     "Pause" : "إيقاف",
+    "{currentTime} of {duration}" : "{currentTime} من {duration}",
     "Current time" : "الوقت الحالي",
     "Duration" : "المُدَّة",
     "Volume" : "عُلُوُ الصّوت",

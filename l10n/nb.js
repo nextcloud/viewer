@@ -118,6 +118,7 @@ OC.L10N.register(
     "Restart" : "Omstart",
     "Play" : "Spill",
     "Pause" : "Pause",
+    "{currentTime} of {duration}" : "{currentTime} av {duration}",
     "Current time" : "Gjeldende tidspunkt",
     "Duration" : "Varighet",
     "Volume" : "Volum",
