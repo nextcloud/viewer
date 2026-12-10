@@ -113,6 +113,7 @@ OC.L10N.register(
     "Restart" : "Рестартиране",
     "Play" : "Пускане",
     "Pause" : "Пауза",
+    "{currentTime} of {duration}" : "{currentTime} от {duration}",
     "Current time" : "Текущо време",
     "Duration" : "Продължителност",
     "Volume" : "Сила на звука",

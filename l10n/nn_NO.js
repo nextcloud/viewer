@@ -25,6 +25,7 @@ OC.L10N.register(
     "Format" : "Format",
     "Play" : "Spel",
     "Pause" : "Pause",
+    "{currentTime} of {duration}" : "{currentTime} av {duration}",
     "Current time" : "Gjeldande tid",
     "Settings" : "Innstillingar",
     "All" : "Alle",

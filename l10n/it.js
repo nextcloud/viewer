@@ -134,6 +134,7 @@ OC.L10N.register(
     "Restart" : "Ricomincia",
     "Play" : "Gioca",
     "Pause" : "Pausa",
+    "{currentTime} of {duration}" : "{currentTime} su {duration}",
     "Current time" : "Ora attuale",
     "Duration" : "Durata",
     "Volume" : "Volume",
