@@ -46,6 +46,7 @@ OC.L10N.register(
     "Menu" : "Izvēlne",
     "Play" : "Atskaņot",
     "Pause" : "Pauzēt",
+    "{currentTime} of {duration}" : "{currentTime} no {duration}",
     "Current time" : "Pašreizējais laiks",
     "Duration" : "Ilgums",
     "Settings" : "Iestatījumi",

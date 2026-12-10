@@ -137,6 +137,7 @@ OC.L10N.register(
     "Pause" : "Pozastavit",
     "Forward {seektime}s" : "Posunout vpřed o {seektime}s",
     "Seek" : "Posun",
+    "{currentTime} of {duration}" : "{currentTime} z {duration}",
     "Played" : "Přehráno",
     "Buffered" : "Ve vyrovnávací paměti",
     "Current time" : "Aktuální čas",

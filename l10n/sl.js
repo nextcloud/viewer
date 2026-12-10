@@ -115,6 +115,7 @@ OC.L10N.register(
     "Height" : "Višina",
     "Play" : "Predvajaj",
     "Pause" : "Premor",
+    "{currentTime} of {duration}" : "{currentTime} od {duration}",
     "Current time" : "Trenutni čas",
     "Duration" : "Trajanje",
     "Volume" : "Glasnost",
