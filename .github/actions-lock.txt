@@ -2,19 +2,19 @@
 # SPDX-License-Identifier: MIT
 df9c3ffbea41138d5e80b1a68b14087d block-merge-freeze.yml
 f6872b1c1bc4b11e1c8e3387032e9ea9 block-unconventional-commits.yml
-dc9e7108a089533c9190ffdd31ff1aac command-compile.yml
+0266f2b4d477572048b481e3c6599435 command-compile.yml
 4cb6e4935d3f2bc1e3c99c77739118ca cypress.yml
-8793a89e00f8b56749af24bd0cf1e53c dependabot-approve-merge.yml
+9dad14cb3593202357410f219a1e1e1d dependabot-approve-merge.yml
 0ff0efd6f3f30dba409986cfa0855be3 fixup.yml
-82e70109fb7f75f7675daa08d4fcfb6f lint-eslint.yml
+c19a590abea036b5134419d8a045539a lint-eslint.yml
 4c8f561064a4c5401b533ff1999841c7 lint-php-cs.yml
 4cc11b792c378c4bf40c6027616a8913 lint-php.yml
-df75785affe8b307069ba65b610bbc9f lint-stylelint.yml
+18ae44b562ad5a1665ba718d072a2393 lint-stylelint.yml
 c965845a0def7b39d872e47e93dd1139 node.yml
-c9388deea36b4b96bbf5d1b599972299 npm-audit-fix.yml
+0441cd166b1c20603bf5d305583d01fb npm-audit-fix.yml
 6c0a6e9c7ea7e567d30669f96b387e17 pr-feedback.yml
 58d55b805a7e91980b16749623677f69 psalm.yml
 221cebeb13a95c8091aa717a63990be8 reuse.yml
 8545e396530d512dcf70ff302f6a7694 update-stable-titles.yml
-cf8e272546cabbbd1e8c189f3681cfb0 npm-build.yml
-c7225a100b4bb8efa370dddac31f5037 playwright.yml
+09afbe83ba75ae9929eccb6e3b45d1a8 npm-build.yml
+4f064924324d6dd1e287631adeb66e93 playwright.yml
