@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: MIT
 df9c3ffbea41138d5e80b1a68b14087d block-merge-freeze.yml
 f6872b1c1bc4b11e1c8e3387032e9ea9 block-unconventional-commits.yml
-0266f2b4d477572048b481e3c6599435 command-compile.yml
 4cb6e4935d3f2bc1e3c99c77739118ca cypress.yml
 9dad14cb3593202357410f219a1e1e1d dependabot-approve-merge.yml
 0ff0efd6f3f30dba409986cfa0855be3 fixup.yml
@@ -10,7 +9,6 @@ c19a590abea036b5134419d8a045539a lint-eslint.yml
 4c8f561064a4c5401b533ff1999841c7 lint-php-cs.yml
 4cc11b792c378c4bf40c6027616a8913 lint-php.yml
 18ae44b562ad5a1665ba718d072a2393 lint-stylelint.yml
-03759c9dc0fa748cb927b9f9cadf2925 node.yml
 0441cd166b1c20603bf5d305583d01fb npm-audit-fix.yml
 d99ff10947d45daebbba83dec928eea3 pr-feedback.yml
 58d55b805a7e91980b16749623677f69 psalm.yml
@@ -18,5 +16,4 @@ d99ff10947d45daebbba83dec928eea3 pr-feedback.yml
 b80caa55ba1b5c2e290781536246b098 sync-workflow-templates.yml
 2ff49b0d4dcd3ea8228967b1724f3784 update-stable-titles.yml
 3b926d34635c4641a7f4e0af584f5c4a update-nextcloud-ocp.yml
-09afbe83ba75ae9929eccb6e3b45d1a8 npm-build.yml
 abc555258fd492a088be8b9b9a80e405 playwright.yml
