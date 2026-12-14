@@ -134,6 +134,7 @@ OC.L10N.register(
     "Restart" : "قايتا قوزغىتىڭ",
     "Play" : "ئويناش",
     "Pause" : "توختات",
+    "{currentTime} of {duration}" : "{currentTime}/{duration}",
     "Current time" : "نۆۋەتتىكى ۋاقىت",
     "Duration" : "ئۇزۇنلىقى",
     "Volume" : "ھەجىم",
