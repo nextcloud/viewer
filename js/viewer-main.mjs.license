@@ -10,7 +10,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 4.1.1
 	- license: AGPL-3.0-or-later
 - @nextcloud/vue
-	- version: 8.42.0
+	- version: 8.42.1
 	- license: AGPL-3.0-or-later
 - path-parse
 	- version: 1.0.7
