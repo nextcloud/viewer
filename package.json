@@ -41,7 +41,7 @@
     "extends @nextcloud/browserslist-config"
   ],
   "dependencies": {
-    "@fontsource/roboto": "^5.2.6",
+    "@fontsource/roboto": "^5.3.1",
     "@mdi/svg": "^7.4.47",
     "@nextcloud/auth": "^2.6.0",
     "@nextcloud/axios": "^2.6.0",
