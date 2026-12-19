@@ -58,7 +58,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 3.4.1
 	- license: GPL-3.0-or-later
 - @nextcloud/vue
-	- version: 8.42.0
+	- version: 8.42.1
 	- license: AGPL-3.0-or-later
 - @nextcloud/vue
 	- version: 9.14.1
@@ -124,10 +124,10 @@ This file is generated from multiple sources. Included packages:
 	- version: 4.1.0
 	- license: MIT
 - linkify-string
-	- version: 4.3.3
+	- version: 4.4.0
 	- license: MIT
 - linkifyjs
-	- version: 4.3.3
+	- version: 4.4.0
 	- license: MIT
 - md5
 	- version: 2.3.0
