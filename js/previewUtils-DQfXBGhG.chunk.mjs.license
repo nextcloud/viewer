@@ -130,7 +130,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 8.2.4
 	- license: MIT
 - semver
-	- version: 7.8.5
+	- version: 7.8.6
 	- license: ISC
 - tabbable
 	- version: 6.5.3
@@ -157,5 +157,5 @@ This file is generated from multiple sources. Included packages:
 	- version: 5.4.0
 	- license: MIT
 - webdav
-	- version: 5.11.0
+	- version: 5.12.0
 	- license: MIT
