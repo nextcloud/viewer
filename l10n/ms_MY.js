@@ -5,14 +5,22 @@ OC.L10N.register(
     "Edit" : "Sunting",
     "Download" : "Muat turun",
     "Delete" : "Padam",
+    "View" : "Lihat",
     "Name" : "Nama",
     "Save" : "Simpan",
     "Back" : "Kembali",
+    "Apply" : "Guna",
     "Warning" : "Amaran",
+    "Confirm" : "Sahkan",
+    "Filters" : "Penapis",
+    "Custom" : "Tersuai",
     "Value" : "Nilai",
     "Size" : "Saiz",
     "Play" : "Main",
     "Pause" : "Jeda",
-    "Settings" : "Tetapan"
+    "{currentTime} of {duration}" : "{currentTime} daripada {duration}",
+    "Settings" : "Tetapan",
+    "All" : "Semua",
+    "Disabled" : "Dinyahdayakan"
 },
 "nplurals=1; plural=0;");
