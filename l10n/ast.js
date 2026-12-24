@@ -115,6 +115,7 @@ OC.L10N.register(
     "Height" : "Altor",
     "Play" : "Reproducir",
     "Pause" : "Posar",
+    "{currentTime} of {duration}" : "{currentTime} de {duration}",
     "Current time" : "Hora actual",
     "Duration" : "Duración",
     "Volume" : "Volume",
