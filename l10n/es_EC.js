@@ -113,6 +113,7 @@ OC.L10N.register(
     "Height" : "Altura",
     "Restart" : "Reiniciar",
     "Pause" : "Pausar",
+    "{currentTime} of {duration}" : "{currentTime} de {duration}",
     "Duration" : "Duración",
     "Volume" : "Volumen",
     "Mute" : "Silenciar",

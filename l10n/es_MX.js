@@ -116,6 +116,7 @@ OC.L10N.register(
     "Height" : "Altura",
     "Play" : "Reproducir",
     "Pause" : "Pausar",
+    "{currentTime} of {duration}" : "{currentTime} de {duration}",
     "Current time" : "Hora actual",
     "Duration" : "Duración",
     "Exit fullscreen" : "Salir de la pantalla completa",
