@@ -113,6 +113,7 @@ OC.L10N.register(
     "Restart" : "재시작",
     "Play" : "재생",
     "Pause" : "일시 정지",
+    "{currentTime} of {duration}" : "{currentTime} / {duration}",
     "Volume" : "볼륨",
     "Mute" : "음소거",
     "Exit fullscreen" : "전체 화면 끝내기",

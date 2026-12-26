@@ -14,6 +14,8 @@ OC.L10N.register(
     "Filters" : "फ़िल्टर",
     "Custom" : "कस्टम",
     "Value" : "मूल्य",
+    "Image" : "छवि",
+    "Text" : "टेक्स्ट",
     "Size" : "आकार",
     "{currentTime} of {duration}" : "{duration} में से {currentTime}",
     "Settings" : "सेटिंग्स",

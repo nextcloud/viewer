@@ -34,6 +34,7 @@ OC.L10N.register(
     "Name is required." : "Tên là bắt buộc.",
     "Play" : "Phát",
     "Pause" : "Tạm dừng",
+    "{currentTime} of {duration}" : "{currentTime} / {duration}",
     "Duration" : "Khoảng thời gian",
     "Volume" : "Âm lượng",
     "Mute" : "Tắt tiếng",
