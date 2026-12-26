@@ -15,6 +15,8 @@ OC.L10N.register(
     "Filters" : "Penapis",
     "Custom" : "Tersuai",
     "Value" : "Nilai",
+    "Image" : "Imej",
+    "Text" : "Teks",
     "Size" : "Saiz",
     "Play" : "Main",
     "Pause" : "Jeda",
