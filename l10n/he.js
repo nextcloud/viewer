@@ -68,6 +68,7 @@ OC.L10N.register(
     "Height" : "גובה",
     "Play" : "נגן",
     "Pause" : "השהה",
+    "{currentTime} of {duration}" : "{currentTime} מתוך {duration}",
     "Duration" : "משך",
     "Mute" : "השקט",
     "Unmute" : "בטל השתקה",
