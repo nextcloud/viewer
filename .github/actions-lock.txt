@@ -6,12 +6,12 @@ f6872b1c1bc4b11e1c8e3387032e9ea9 block-unconventional-commits.yml
 9dad14cb3593202357410f219a1e1e1d dependabot-approve-merge.yml
 0ff0efd6f3f30dba409986cfa0855be3 fixup.yml
 c19a590abea036b5134419d8a045539a lint-eslint.yml
-4c8f561064a4c5401b533ff1999841c7 lint-php-cs.yml
-4cc11b792c378c4bf40c6027616a8913 lint-php.yml
+e51c2e19a3f71eb21dbe34048aa33d86 lint-php-cs.yml
+5876e5c57a6f6df7d13e1754960f1dea lint-php.yml
 18ae44b562ad5a1665ba718d072a2393 lint-stylelint.yml
 de2fc85a56fcd839e4889132014516ad npm-audit-fix.yml
 c0309c46b2599b0b071961a28fa3e3e8 pr-feedback.yml
-58d55b805a7e91980b16749623677f69 psalm.yml
+af807299ccbec9756fe722607648bd46 psalm.yml
 5e9f2d17ce026870ff3644530d2405f6 reuse.yml
 2ff49b0d4dcd3ea8228967b1724f3784 update-stable-titles.yml
 abc555258fd492a088be8b9b9a80e405 playwright.yml
