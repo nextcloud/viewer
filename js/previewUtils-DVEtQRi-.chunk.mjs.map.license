@@ -109,7 +109,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 15.0.0
 	- license: MIT
 - axios
-	- version: 1.20.0
+	- version: 1.23.0
 	- license: MIT
 - camelcase
 	- version: 8.0.0
@@ -157,5 +157,5 @@ This file is generated from multiple sources. Included packages:
 	- version: 5.4.0
 	- license: MIT
 - webdav
-	- version: 5.12.0
+	- version: 5.11.0
 	- license: MIT
