@@ -10,6 +10,8 @@ OC.L10N.register(
     "Warning" : "Զգուշացում",
     "Size" : "Չափս",
     "Play" : "Նվագարկել",
-    "Settings" : "Կարգավորումներ"
+    "Settings" : "Կարգավորումներ",
+    "Normal" : "Normal",
+    "Disabled" : "Disabled"
 },
 "nplurals=2; plural=(n != 1);");

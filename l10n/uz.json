@@ -27,6 +27,7 @@
     "Settings" : "Sozlamalar",
     "Normal" : "Oddiy",
     "All" : "Barchasi",
+    "Disabled" : "Disabled",
     "Enabled" : "Yoqilgan"
 },"pluralForm" :"nplurals=1; plural=0;"
 }

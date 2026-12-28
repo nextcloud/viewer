@@ -16,6 +16,7 @@ OC.L10N.register(
     "Play" : "លេង",
     "Pause" : "ផ្អាក",
     "Settings" : "ការកំណត់",
+    "Normal" : "Normal",
     "All" : "ទាំងអស់",
     "Disabled" : "បាន​បិទ",
     "Enabled" : "បាន​បើក"

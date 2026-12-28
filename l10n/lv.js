@@ -51,6 +51,7 @@ OC.L10N.register(
     "Duration" : "Ilgums",
     "Settings" : "Iestatījumi",
     "Speed" : "Ātrums",
+    "Normal" : "Normal",
     "Start" : "Sākums",
     "End" : "Beigas",
     "All" : "Visi",

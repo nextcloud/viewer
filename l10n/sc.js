@@ -43,6 +43,7 @@ OC.L10N.register(
     "Mute" : "Tira s'àudiu",
     "Settings" : "Cunfiguratzione",
     "Speed" : "Lestresa",
+    "Normal" : "Normal",
     "End" : "Acabba",
     "All" : "Totu",
     "Disabled" : "Disativadu",

@@ -11,6 +11,8 @@
     "Play" : "Play",
     "Pause" : "இடைநிறுத்துக",
     "Settings" : "அமைப்புகள்",
-    "All" : "எல்லாம்"
+    "Normal" : "Normal",
+    "All" : "எல்லாம்",
+    "Disabled" : "Disabled"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

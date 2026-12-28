@@ -30,8 +30,10 @@ OC.L10N.register(
     "Menu" : "Kieslys",
     "{currentTime} of {duration}" : "{currentTime} van {duration}",
     "Settings" : "Instellings",
+    "Normal" : "Normal",
     "Start" : "Begin",
     "End" : "Einde",
-    "All" : "Alle"
+    "All" : "Alle",
+    "Disabled" : "Disabled"
 },
 "nplurals=2; plural=(n != 1);");

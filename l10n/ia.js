@@ -23,9 +23,11 @@ OC.L10N.register(
     "Pause" : "Pausar",
     "{currentTime} of {duration}" : "{currentTime} de {duration}",
     "Settings" : "Configurationes",
+    "Normal" : "Normal",
     "Start" : "Initio",
     "End" : "Fin",
     "All" : "Tote",
+    "Disabled" : "Disabled",
     "Enabled" : "Activate"
 },
 "nplurals=2; plural=(n != 1);");

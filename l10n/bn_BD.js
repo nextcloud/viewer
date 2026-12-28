@@ -14,6 +14,7 @@ OC.L10N.register(
     "Play" : "বাজাও",
     "Pause" : "বিরতি",
     "Settings" : "সেটিংস",
+    "Normal" : "Normal",
     "All" : "সবাই",
     "Disabled" : "অকার্যকর",
     "Enabled" : "কার্যকর"

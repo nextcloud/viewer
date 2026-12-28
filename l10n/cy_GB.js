@@ -24,6 +24,7 @@ OC.L10N.register(
     "Duration" : "Hyd",
     "Settings" : "Gosodiadau",
     "Normal" : "Arferol",
-    "All" : "Popeth"
+    "All" : "Popeth",
+    "Disabled" : "Disabled"
 },
 "nplurals=4; plural=(n==1) ? 0 : (n==2) ? 1 : (n != 8 && n != 11) ? 2 : 3;");
