@@ -9,6 +9,8 @@ OC.L10N.register(
     "Save" : "حفظ",
     "Reset" : "ری سیٹ",
     "Warning" : "انتباہ",
-    "Settings" : "سیٹینگز"
+    "Settings" : "سیٹینگز",
+    "Normal" : "Normal",
+    "Disabled" : "Disabled"
 },
 "nplurals=2; plural=(n != 1);");

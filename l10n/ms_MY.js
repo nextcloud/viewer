@@ -22,6 +22,7 @@ OC.L10N.register(
     "Pause" : "Jeda",
     "{currentTime} of {duration}" : "{currentTime} daripada {duration}",
     "Settings" : "Tetapan",
+    "Normal" : "Normal",
     "All" : "Semua",
     "Disabled" : "Dinyahdayakan"
 },

@@ -17,6 +17,7 @@ OC.L10N.register(
     "Size" : "ප්‍රමාණය",
     "Duration" : "කාල සීමාව",
     "Settings" : "සැකසුම්",
+    "Normal" : "Normal",
     "All" : "සියල්ල",
     "Disabled" : "අබල කර ඇත",
     "Enabled" : "සබල කර ඇත"

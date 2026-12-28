@@ -11,6 +11,7 @@ OC.L10N.register(
     "Warning" : "﻿ಎಚ್ಚರಿಕೆ",
     "Size" : "﻿ ಗಾತ್ರ",
     "Settings" : "ಆಯ್ಕೆ",
+    "Normal" : "Normal",
     "All" : "﻿ಎಲ್ಲಾ",
     "Disabled" : "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ",
     "Enabled" : "ಸಕ್ರಿಯಗೊಳಿಸಿದೆ"

@@ -32,6 +32,7 @@ OC.L10N.register(
     "{currentTime} of {duration}" : "{currentTime} el {duration}",
     "Settings" : "Agordoj",
     "Speed" : "Rapideco",
+    "Normal" : "Normal",
     "Start" : "Komenco",
     "End" : "Fino",
     "All" : "Ĉiuj",

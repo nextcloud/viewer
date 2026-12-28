@@ -25,6 +25,7 @@ OC.L10N.register(
     "{currentTime} of {duration}" : "{currentTime} vun {duration}",
     "Duration" : "Dauer",
     "Settings" : "Astellungen",
+    "Normal" : "Normal",
     "All" : "All",
     "Disabled" : "Deaktivéiert",
     "Enabled" : "Aktivéiert"

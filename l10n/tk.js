@@ -9,6 +9,8 @@ OC.L10N.register(
     "Name" : "Ady",
     "Save" : "Saklamak",
     "Back" : "Yzyna",
-    "Settings" : "Sazlamalar"
+    "Settings" : "Sazlamalar",
+    "Normal" : "Normal",
+    "Disabled" : "Disabled"
 },
 "nplurals=2; plural=(n != 1);");

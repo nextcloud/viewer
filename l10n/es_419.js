@@ -27,6 +27,7 @@ OC.L10N.register(
     "Normal" : "Normal",
     "Start" : "Inicio",
     "End" : "Fin",
-    "All" : "Todos"
+    "All" : "Todos",
+    "Disabled" : "Disabled"
 },
 "nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;");

@@ -28,8 +28,10 @@
     "Menu" : "Kieslys",
     "{currentTime} of {duration}" : "{currentTime} van {duration}",
     "Settings" : "Instellings",
+    "Normal" : "Normal",
     "Start" : "Begin",
     "End" : "Einde",
-    "All" : "Alle"
+    "All" : "Alle",
+    "Disabled" : "Disabled"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

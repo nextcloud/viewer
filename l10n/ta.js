@@ -13,6 +13,8 @@ OC.L10N.register(
     "Play" : "Play",
     "Pause" : "இடைநிறுத்துக",
     "Settings" : "அமைப்புகள்",
-    "All" : "எல்லாம்"
+    "Normal" : "Normal",
+    "All" : "எல்லாம்",
+    "Disabled" : "Disabled"
 },
 "nplurals=2; plural=(n != 1);");

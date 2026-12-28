@@ -23,6 +23,7 @@ OC.L10N.register(
     "{currentTime} of {duration}" : "{currentTime} od {duration}",
     "Current time" : "Trenutno vrijeme",
     "Settings" : "Podešavanje",
+    "Normal" : "Normal",
     "All" : "Sve",
     "Disabled" : "Onemogućeno",
     "Enabled" : "Aktivirano"

@@ -9,6 +9,7 @@ OC.L10N.register(
     "Back" : "Dezaga",
     "Size" : "Grandario",
     "Settings" : "Configuración",
+    "Normal" : "Normal",
     "All" : "Tot",
     "Disabled" : "Desactivau",
     "Enabled" : "Activau"

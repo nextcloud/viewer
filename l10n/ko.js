@@ -119,6 +119,7 @@ OC.L10N.register(
     "Exit fullscreen" : "전체 화면 끝내기",
     "Settings" : "설정",
     "Speed" : "속도",
+    "Normal" : "Normal",
     "Start" : "시작",
     "End" : "끝",
     "All" : "모두",
