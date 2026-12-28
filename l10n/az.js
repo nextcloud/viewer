@@ -16,6 +16,7 @@ OC.L10N.register(
     "Play" : "Oxu",
     "Pause" : "Ara ver",
     "Settings" : "Quraşdırmalar",
+    "Normal" : "Normal",
     "All" : "Hamısı",
     "Disabled" : "Dayandırılıb",
     "Enabled" : "İşə salınıb"

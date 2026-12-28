@@ -7,6 +7,8 @@
     "Name" : "Ady",
     "Save" : "Saklamak",
     "Back" : "Yzyna",
-    "Settings" : "Sazlamalar"
+    "Settings" : "Sazlamalar",
+    "Normal" : "Normal",
+    "Disabled" : "Disabled"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

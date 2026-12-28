@@ -53,6 +53,7 @@ OC.L10N.register(
     "Volume" : "Гучнасць",
     "Mute" : "Адключыць гук",
     "Settings" : "Налады",
+    "Normal" : "Normal",
     "Start" : "Запусціць",
     "All" : "Усе",
     "Disabled" : "Адключаны",

@@ -29,6 +29,7 @@ OC.L10N.register(
     "Settings" : "Sozlamalar",
     "Normal" : "Oddiy",
     "All" : "Barchasi",
+    "Disabled" : "Disabled",
     "Enabled" : "Yoqilgan"
 },
 "nplurals=1; plural=0;");

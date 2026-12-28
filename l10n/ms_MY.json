@@ -20,6 +20,7 @@
     "Pause" : "Jeda",
     "{currentTime} of {duration}" : "{currentTime} daripada {duration}",
     "Settings" : "Tetapan",
+    "Normal" : "Normal",
     "All" : "Semua",
     "Disabled" : "Dinyahdayakan"
 },"pluralForm" :"nplurals=1; plural=0;"

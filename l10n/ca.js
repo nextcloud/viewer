@@ -141,7 +141,7 @@ OC.L10N.register(
     "Played" : "Reproduït",
     "Buffered" : "A la memòria intermèdia",
     "Current time" : "Temps actual",
-    "Duration" : "Duració",
+    "Duration" : "Durada",
     "Volume" : "Volum",
     "Mute" : "Silencia",
     "Unmute" : "Activa el so",

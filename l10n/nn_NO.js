@@ -28,6 +28,7 @@ OC.L10N.register(
     "{currentTime} of {duration}" : "{currentTime} av {duration}",
     "Current time" : "Gjeldande tid",
     "Settings" : "Innstillingar",
+    "Normal" : "Normal",
     "All" : "Alle",
     "Disabled" : "Deaktivert",
     "Enabled" : "Aktivert"

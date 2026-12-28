@@ -19,6 +19,7 @@ OC.L10N.register(
     "Size" : "आकार",
     "{currentTime} of {duration}" : "{duration} में से {currentTime}",
     "Settings" : "सेटिंग्स",
+    "Normal" : "Normal",
     "All" : "सभी",
     "Disabled" : "अक्षम"
 },

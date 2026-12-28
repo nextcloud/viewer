@@ -27,6 +27,7 @@ OC.L10N.register(
     "Pause" : "Ehanañ",
     "Mute" : "Mut",
     "Settings" : "Arventennoù",
+    "Normal" : "Normal",
     "All" : "Pep tra",
     "Disabled" : "Disaotreañ"
 },
