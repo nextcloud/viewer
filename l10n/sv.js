@@ -1,7 +1,7 @@
 OC.L10N.register(
     "viewer",
     {
-    "Viewer" : "Visare",
+    "Viewer" : "Filvisare",
     "Simple file viewer with slideshow for media" : "Enkel filvisare med bildspel för media",
     "Show your latest holiday photos and videos like in the movies, show a glimpse of your latest novel directly from your Nextcloud, choose the best GIF of your collection thanks to the direct preview of your favorites files and many more!" : "Visa dina senaste semesterbilder och videor som i filmerna, visa en glimt av din senaste bok direkt från Nextcloud, välj bästa GIF i din samling tack vare den direkta förhandsgranskningen av dina favoritfiler och mycket mer!",
     "Your browser does not support audio." : "Din webbläsare har inte stöd för ljud.",
@@ -92,7 +92,7 @@ OC.L10N.register(
     "Width in pixels" : "Bredd i pixlar",
     "Height in pixels" : "Höjd i pixlar",
     "Toggle ratio lock" : "Lås eller lås upp bildförhållandet",
-    "Reset to original image size" : "Återställ till originalbildstorlek",
+    "Reset to original image size" : "Återställ till bildens ursprungliga storlek",
     "Rotate" : "Rotera",
     "Text" : "Text",
     "Text spacing" : "Textavstånd",
@@ -121,8 +121,8 @@ OC.L10N.register(
     "Format" : "Format",
     "Name is required." : "Namn är obligatoriskt.",
     "Quality" : "Kvalitet",
-    "Saved image size (width x height)" : "Sparad bildstorlek (bredd x höjd)",
-    "Note that the selected crop area is lower than the applied resize which might cause quality decrease" : "Observera att det valda beskärningsområdet är mindre än den tillämpade storleksändringen, vilket kan försämra kvaliteten",
+    "Saved image size (width x height)" : "Sparad bildstorlek (bredd × höjd)",
+    "Note that the selected crop area is lower than the applied resize which might cause quality decrease" : "Observera att det valda beskärningsområdet är mindre än den angivna nya storleken, vilket kan försämra kvaliteten",
     "Actual size (100%)" : "Faktisk storlek (100 %)",
     "Fit size" : "Anpassa till fönstret",
     "Select image to add …" : "Välj en bild att lägga till …",
