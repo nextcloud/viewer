@@ -1269,6 +1269,10 @@ export default defineComponent({
 					this.hasNext ? this.next() : this.previous()
 
 					this.fileList.splice(currentIndex, 1)
+					if (this.currentIndex > currentIndex) {
+						this.currentIndex--
+					}
+					this.updatePreviousNext()
 				} else {
 					this.close()
 				}

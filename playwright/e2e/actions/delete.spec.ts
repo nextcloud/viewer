@@ -7,7 +7,7 @@ import type { Page } from '@playwright/test'
 
 import { expect, setupFilesPage, test } from '../../support/fixtures.ts'
 import { getRowForFile, openFile } from '../../support/filesUtils.ts'
-import { expectViewerLoaded, getMenuItem, getViewer, openHeaderMenu } from '../../support/viewerUtils.ts'
+import { expectViewerLoaded, getMenuItem, getViewer, getViewerName, goNext, goPrev, openHeaderMenu } from '../../support/viewerUtils.ts'
 
 test.describe.serial('Delete image.png in viewer', () => {
 	let page: Page
@@ -46,4 +46,25 @@ test.describe.serial('Delete image.png in viewer', () => {
 		await page.goto('apps/files')
 		await expect(getRowForFile(page, 'image.png')).toHaveCount(0)
 	})
+})
+
+test('Navigate between adjacent images after deleting an image', async ({ browser }) => {
+	const { page } = await setupFilesPage(browser, [1, 2, 3, 4].map((i) => ({
+		fixture: `image${i}.jpg`,
+		mimeType: 'image/jpeg',
+	})))
+
+	await openFile(page, 'image2.jpg')
+	await expectViewerLoaded(page)
+	await openHeaderMenu(page)
+	await getMenuItem(page, 'Delete').click()
+	await expect(getViewerName(page)).toContainText('image3.jpg')
+
+	await goNext(page)
+	await expect(getViewerName(page)).toContainText('image4.jpg')
+	await goPrev(page)
+	await expect(getViewerName(page)).toContainText('image3.jpg')
+	await goPrev(page)
+	await expect(getViewerName(page)).toContainText('image1.jpg')
+	await page.close()
 })
