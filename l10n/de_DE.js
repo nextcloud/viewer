@@ -79,7 +79,7 @@ OC.L10N.register(
     "Saturation" : "Sättigung",
     "Value" : "Wert",
     "Image" : "Bild",
-    "Importing …" : "Importiere…",
+    "Importing …" : "Importiere …",
     "+ Add image" : "+ Bild hinzufügen",
     "Upload image" : "Bild hochladen",
     "From gallery" : "Von der Galerie",
